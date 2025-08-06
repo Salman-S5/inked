@@ -1,62 +1,67 @@
 import 'package:flutter/material.dart';
+import 'package:inked/screens/create_note.dart';
+import 'package:inked/utils/app_colors.dart';
+import 'package:inked/widgets/bottom_bar.dart';
 import '../widgets/app_drawer.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+    const HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
+    @override
+    State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _counter = 0;
 
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
+    void _navigateCreateNotePage() {
+        Navigator.pop(context);
+        Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => CreateNoteScreen()),
+        );
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: const Text(
-          'Home',
-          style: TextStyle(color: Colors.white),
-        ),
-        iconTheme: const IconThemeData(color: Colors.white), // Makes drawer icon white
-      ),
-      drawer: const AppDrawer(),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+    @override
+    Widget build(BuildContext context) {
+        return Scaffold(
+            backgroundColor: AppColors.darkBg,
+            appBar: AppBar(
+                backgroundColor: AppColors.darkBgLight,
+                title: const Text(
+                    'Home',
+                    style: TextStyle(color: AppColors.textPrimary),
+                ),
+                iconTheme: const IconThemeData(
+                    color: AppColors.textPrimary,
+                ),
             ),
-          ],
-        ),
-      ),
-      floatingActionButton: SizedBox(
-        width: 45,
-        height: 45,
-        child: FloatingActionButton(
-          onPressed: _incrementCounter,
-          tooltip: 'Make a new note',
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-          hoverColor: const Color.fromARGB(255, 59, 5, 5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: const Icon(Icons.add, size: 25),
-        ),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-    );
-  }
+            drawer: const AppDrawer(),
+            body: Center(
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                        const Text(
+                            'This is the home page!\nPress the button in the bottom right corner\nto create a new note!',
+                            style: TextStyle(color: AppColors.textPrimary),
+                        ),
+                    ],
+                ),
+            ),
+            floatingActionButton: SizedBox(
+                width: 45,
+                height: 45,
+                child: FloatingActionButton(
+                    onPressed: _navigateCreateNotePage,
+                    tooltip: 'Make a new note',
+                    backgroundColor: AppColors.darkBg,
+                    foregroundColor: AppColors.textPrimary,
+                    hoverColor: AppColors.accent,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    child: const Icon(Icons.add, size: 25),
+                ),
+            ),
+            floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+            bottomNavigationBar: BottomBar(),
+        );
+    }
 }
