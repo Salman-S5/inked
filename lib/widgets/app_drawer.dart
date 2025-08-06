@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/app_colors.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -9,23 +10,26 @@ class AppDrawer extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(0)
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.darkBg,
 
       child: Theme(
         data: Theme.of(context).copyWith(
-          iconTheme: const IconThemeData(color: Colors.white),
-          textTheme: Theme.of(context).textTheme.apply(bodyColor: Colors.white),
-          dividerColor: Colors.grey,
+          iconTheme: const IconThemeData(color: AppColors.textPrimary),
+          listTileTheme: const ListTileThemeData(
+            textColor: AppColors.textPrimary,
+            iconColor: AppColors.textPrimary
+          ),
+          dividerColor: AppColors.divider,
         ),
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.black),
+              decoration: BoxDecoration(color: AppColors.darkBg),
               child: Text(
                 'Notes',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.textPrimary,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
